@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1F5FE0" />
+  <title>स्मार्ट ट्यूबवेल</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { brand: { DEFAULT: '#1F5FE0', dark: '#1648B8', soft: '#E8F0FF' }, ink: '#0B2250', mist: '#F3F7FF', aqua: '#12B5CB' },
+        fontFamily: { sans: ['"Noto Sans Devanagari"', 'system-ui', 'sans-serif'] }
+      } }
+    };
+  </script>
+  <style>
+    html, body { -webkit-tap-highlight-color: transparent; }
+    body { padding-bottom: env(safe-area-inset-bottom); }
+    @keyframes ring { 0% { transform: scale(.85); opacity: .75; } 100% { transform: scale(1.7); opacity: 0; } }
+    .ring { position: absolute; inset: 0; border-radius: 9999px; border: 3px solid rgba(255,255,255,.85); animation: ring 2s ease-out infinite; }
+    .ring.r2 { animation-delay: 1s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .tab-in { animation: rise .28s ease-out; }
+    @keyframes numflip { from { opacity: 0; transform: translateY(-18px) scale(.9); } to { opacity: 1; transform: none; } }
+    .num-flip { animation: numflip .4s ease-out; }
+    @keyframes blink { 50% { opacity: .3; } }
+    .live-dot { animation: blink 1.2s infinite; }
+    .row-live { box-shadow: inset 4px 0 0 #12B5CB; }
+    .qrow { transition: background-color .3s, opacity .3s; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+    @media print {
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none !important; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-mist text-ink font-sans">
+  <div id="root"></div>
+  <noscript>इस ऐप के लिए JavaScript चालू होना ज़रूरी है।</noscript>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
